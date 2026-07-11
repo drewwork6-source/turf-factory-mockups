@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Turf Factory — Final Mockups</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',system-ui,sans-serif;background:#0e1f16;color:#eef3ea;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+header{text-align:center;padding:70px 24px 30px}
+.logo{width:58px;height:58px;border-radius:14px;background:#163a25;color:#fff;display:grid;place-items:center;font-family:'Fraunces',serif;font-weight:700;font-size:1.5rem;border:1.5px solid #e0c074;margin:0 auto 20px}
+header h1{font-family:'Fraunces',serif;font-weight:700;font-size:clamp(2rem,5vw,3.2rem);line-height:1.05}
+header p{color:#aebcb0;max-width:54ch;margin:14px auto 0;font-size:1.06rem}
+.tag{display:inline-block;font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;font-weight:700;color:#e0c074;margin-bottom:8px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;padding:30px 0 50px}
+.card{background:#142a1f;border:1px solid rgba(255,255,255,.1);border-radius:18px;overflow:hidden;transition:.25s;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-6px);border-color:#e0c074;box-shadow:0 30px 60px -28px rgba(0,0,0,.7)}
+.thumb{height:150px;position:relative;display:grid;place-items:center;font-family:'Fraunces',serif;font-weight:700;font-size:1.4rem;color:#fff}
+.t1{background:linear-gradient(135deg,#1f3d2b,#2e6b3a)}
+.t2{background:linear-gradient(135deg,#0c0f0d,#1f8a3c)}
+.t3{background:linear-gradient(135deg,#163a25,#bb8b34)}
+.thumb .num{position:absolute;left:14px;top:12px;font-family:'Inter';font-size:.72rem;letter-spacing:.18em;color:rgba(255,255,255,.7);font-weight:700}
+.body{padding:20px;flex:1;display:flex;flex-direction:column}
+.body h3{font-family:'Fraunces',serif;font-size:1.3rem;margin-bottom:6px}
+.body p{color:#aebcb0;font-size:.94rem;margin-bottom:18px;flex:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#e0c074;color:#2a1f06;padding:13px 20px;border-radius:999px;font-weight:700;font-size:.92rem;transition:.2s;text-decoration:none}
+.btn:hover{transform:translateY(-2px)}
+.note{background:#142a1f;border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:24px 26px;margin-bottom:60px}
+.note h4{font-family:'Fraunces',serif;font-size:1.1rem;margin-bottom:8px;color:#e0c074}
+.note p{color:#cdd8ce;font-size:.95rem}
+.note a{color:#e0c074}
+@media(max-width:820px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">TF</div>
+  <div class="tag">The Turf Factory · Final Mockups</div>
+  <h1>Three landing pages, ready for review</h1>
+  <p>Built from the two directions you liked best — Luxury and Bold Slider — plus a hybrid that blends them. Each includes a live before/after transformation slider, the full product lineup, and O'Fallon branding.</p>
+</header>
+<div class="wrap">
+  <div class="grid">
+    <div class="card">
+      <div class="thumb t1"><span class="num">OPTION 1</span>Luxury</div>
+      <div class="body"><h3>Luxury</h3><p>Elegant and premium — cream, forest green, and gold with refined serif headlines. Calm, high-end, trust-building.</p><a class="btn" href="demo-1-luxury-final.html">View Luxury →</a></div>
+    </div>
+    <div class="card">
+      <div class="thumb t2"><span class="num">OPTION 2</span>Bold Slider</div>
+      <div class="body"><h3>Bold Slider</h3><p>Dynamic and high-impact — dark theme, oversized type, electric lime, with the before/after slider front and center as the hero.</p><a class="btn" href="demo-2-bold-slider-final.html">View Bold Slider →</a></div>
+    </div>
+    <div class="card">
+      <div class="thumb t3"><span class="num">OPTION 3</span>Hybrid</div>
+      <div class="body"><h3>Hybrid</h3><p>The best of both — Luxury's premium palette with the Bold Slider's big, animated hero slider. Refined but energetic.</p><a class="btn" href="demo-3-hybrid-final.html">View Hybrid →</a></div>
+    </div>
+  </div>
+  <div class="note">
+    <h4>About the photos</h4>
+    <p>The before/after sliders currently use styled placeholder scenes so the animation reads clearly. To drop in the real install photos, see <a href="PHOTO-SWAP-GUIDE.html">PHOTO-SWAP-GUIDE.html</a> — it's a one-line change per image.</p>
+  </div>
+</div>
+</body>
+</html>

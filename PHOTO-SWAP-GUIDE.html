@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Photo Swap Guide — The Turf Factory Mockups</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#19241c;background:#f6f3ea;line-height:1.65;padding:40px 20px}
+.wrap{max-width:760px;margin:0 auto;background:#fff;border:1px solid #e6e0cf;border-radius:16px;padding:38px 40px}
+h1{font-size:1.7rem;margin-bottom:6px;color:#163a25}
+.sub{color:#586259;margin-bottom:26px}
+h2{font-size:1.15rem;margin:28px 0 10px;color:#163a25}
+p{margin-bottom:12px;color:#384239}
+ol{margin:0 0 16px 22px}li{margin-bottom:8px}
+code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88rem}
+pre{background:#10231a;color:#d7e6dc;padding:16px 18px;border-radius:10px;overflow-x:auto;margin:10px 0 18px;white-space:pre-wrap}
+.pill{display:inline-block;background:#eef4ea;color:#2c6b3c;font-size:.78rem;font-weight:700;padding:3px 10px;border-radius:999px;margin-bottom:14px}
+.note{background:#fbf6e7;border:1px solid #e8d9a8;border-radius:10px;padding:14px 16px;color:#6b5618;font-size:.94rem;margin:18px 0}
+table{width:100%;border-collapse:collapse;margin:12px 0 18px;font-size:.92rem}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid #e6e0cf}
+th{color:#586259;font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="pill">The Turf Factory · Final Mockups</span>
+  <h1>How to drop in the real photos</h1>
+  <p class="sub">The before/after sliders ship with styled placeholder scenes so the animation reads clearly in review. Swapping in real photos is a one-line change per image — no design skills needed.</p>
+
+  <h2>1. Put your photos next to the HTML files</h2>
+  <p>Drop your image files (JPG or PNG) into the same folder as the demo files. Use clear names, for example:</p>
+  <pre>after-backyard.jpg     before-backyard.jpg
+after-sideyard.jpg     before-sideyard.jpg
+after-firepit.jpg      before-firepit.jpg
+hero-lawn.jpg</pre>
+
+  <h2>2. Find the slider in the HTML</h2>
+  <p>Open a demo file in any text editor and search for <code>data-ba</code>. Each slider looks like this — note the two comments marking exactly where to swap:</p>
+  <pre>&lt;div class="ba" data-ba&gt;
+  &lt;div class="ba__img ba__after"&gt;
+    &lt;svg class="scene" ...&gt; ... &lt;/svg&gt;   &lt;!-- AFTER --&gt;
+    &lt;span class="ba__tag ba__tag--after"&gt;After&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div class="ba__img ba__before"&gt;
+    &lt;svg class="scene" ...&gt; ... &lt;/svg&gt;   &lt;!-- BEFORE --&gt;
+    &lt;span class="ba__tag ba__tag--before"&gt;Before&lt;/span&gt;
+  &lt;/div&gt;
+  ...
+&lt;/div&gt;</pre>
+
+  <h2>3. Replace each &lt;svg class="scene"&gt;…&lt;/svg&gt; with an &lt;img&gt;</h2>
+  <p>Delete the whole <code>&lt;svg class="scene" …&gt; … &lt;/svg&gt;</code> block and put a single image tag in its place:</p>
+  <pre>&lt;!-- AFTER --&gt;
+&lt;img class="scene" src="after-backyard.jpg" alt="Lush turf after install"&gt;
+
+&lt;!-- BEFORE --&gt;
+&lt;img class="scene" src="before-backyard.jpg" alt="Patchy lawn before install"&gt;</pre>
+  <p>That's it. The slider, animation, drag handle, and labels keep working automatically — the <code>.scene</code> class already sizes the image correctly (it fills and crops to fit).</p>
+
+  <div class="note"><b>Tip:</b> For the cleanest look, use a matching before/after pair shot from the same angle, and crop both to the same aspect ratio (the hero sliders are 16:9, the smaller ones 4:3).</div>
+
+  <h2>4. The hero photo (Luxury page only)</h2>
+  <p>On <code>demo-1-luxury-final.html</code>, search for <code>HERO PHOTO</code>. Replace that SVG block the same way:</p>
+  <pre>&lt;img src="hero-lawn.jpg" style="width:100%;display:block" alt="Lush turf lawn"&gt;</pre>
+
+  <h2>Where each slider lives</h2>
+  <table>
+    <tr><th>File</th><th>Sliders to fill</th></tr>
+    <tr><td>demo-1-luxury-final.html</td><td>1 main before/after + 1 hero photo</td></tr>
+    <tr><td>demo-2-bold-slider-final.html</td><td>2 before/after (hero + side-yard)</td></tr>
+    <tr><td>demo-3-hybrid-final.html</td><td>2 before/after (hero + fire-pit)</td></tr>
+  </table>
+
+  <div class="note"><b>Don't want to touch code?</b> Send me the photo files (or point me to a folder I can access) and I'll wire them in and hand back the finished pages.</div>
+</div>
+</body>
+</html>

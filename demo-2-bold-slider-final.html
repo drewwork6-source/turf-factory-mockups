@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Turf Factory | See The Difference</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0c0f0d; --bg2:#131814; --panel:#171d18; --ink:#f3f7f2; --muted:#9fb0a3;
+  --lime:#9be837; --green:#37c75a; --green-d:#1f8a3c; --line:rgba(255,255,255,.1);
+  --shadow:0 30px 70px -30px rgba(0,0,0,.8);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.display{font-family:'Anton',Impact,sans-serif;font-weight:400;letter-spacing:.01em;line-height:.92;text-transform:uppercase}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--lime);color:#0c1407;padding:17px 32px;border-radius:8px;font-weight:800;font-size:1rem;border:none;cursor:pointer;transition:.2s;text-transform:uppercase;letter-spacing:.03em}
+.btn:hover{transform:translateY(-2px);box-shadow:0 16px 36px -14px rgba(155,232,55,.6)}
+.btn--ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn--ghost:hover{border-color:var(--lime);box-shadow:none}
+.tag{display:inline-block;font-size:.74rem;letter-spacing:.24em;text-transform:uppercase;font-weight:700;color:var(--lime)}
+
+/* NAV */
+.nav{position:sticky;top:0;z-index:60;background:rgba(12,15,13,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:40px;height:40px;border-radius:9px;background:var(--lime);color:#0c1407;display:grid;place-items:center;font-family:'Anton',sans-serif;font-size:1.2rem}
+.brand b{font-size:1.05rem;letter-spacing:.02em}
+.brand small{display:block;font-weight:600;font-size:.64rem;letter-spacing:.2em;color:var(--lime);text-transform:uppercase}
+.menu{display:flex;gap:30px;font-size:.92rem;font-weight:600}
+.menu a{color:var(--muted)}.menu a:hover{color:var(--lime)}
+.nav .btn{padding:11px 20px;font-size:.82rem}
+@media(max-width:860px){.menu{display:none}}
+
+/* HERO with slider */
+.hero{position:relative;padding:54px 0 40px;background:radial-gradient(900px 500px at 80% -10%,rgba(55,199,90,.16),transparent 60%)}
+.hero-head{text-align:center;max-width:980px;margin:0 auto 34px}
+.hero-head h1{font-size:clamp(3rem,8vw,6.6rem);margin:16px 0}
+.hero-head h1 .hl{color:var(--lime)}
+.hero-head p{color:var(--muted);font-size:1.18rem;max-width:56ch;margin:0 auto}
+.hero-slider{max-width:1080px;margin:0 auto;position:relative}
+.hero-cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+.hero-foot{display:flex;gap:34px;justify-content:center;flex-wrap:wrap;margin-top:30px;color:var(--muted);font-size:.92rem;font-weight:600}
+.hero-foot b{color:var(--ink)}
+.hint{position:absolute;left:50%;top:-14px;transform:translateX(-50%);background:var(--lime);color:#0c1407;font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:7px 16px;border-radius:999px;z-index:5;box-shadow:0 8px 20px -6px rgba(155,232,55,.6);animation:bob 2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-4px)}}
+
+/* BA SLIDER */
+.ba{position:relative;width:100%;aspect-ratio:16/9;border-radius:18px;overflow:hidden;box-shadow:var(--shadow);border:2px solid rgba(155,232,55,.25);user-select:none;touch-action:none}
+.ba--tall{aspect-ratio:4/3}
+.ba__img{position:absolute;inset:0}
+.ba__img .scene{width:100%;height:100%;display:block;object-fit:cover}
+.ba__before{clip-path:inset(0 calc(100% - var(--pos,50%)) 0 0)}
+.ba__tag{position:absolute;top:18px;padding:8px 18px;border-radius:6px;font-size:.74rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#0c1407}
+.ba__tag--before{left:18px;background:rgba(255,255,255,.9)}
+.ba__tag--after{right:18px;background:var(--lime)}
+.ba__handle{position:absolute;top:0;bottom:0;left:var(--pos,50%);width:4px;background:var(--lime);transform:translateX(-50%);pointer-events:none;box-shadow:0 0 18px rgba(155,232,55,.8)}
+.ba__knob{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:60px;height:60px;border-radius:50%;background:var(--lime);display:grid;place-items:center;box-shadow:0 12px 30px -8px rgba(0,0,0,.7);color:#0c1407;font-size:1.3rem;font-weight:800}
+.ba__knob::before{content:"";position:absolute;inset:-12px;border-radius:50%;border:2px solid rgba(155,232,55,.5);animation:pulse 2.2s ease-out infinite}
+@keyframes pulse{0%{transform:scale(.85);opacity:.8}100%{transform:scale(1.4);opacity:0}}
+.ba__range{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+
+/* MARQUEE */
+.marquee{background:var(--lime);color:#0c1407;overflow:hidden;white-space:nowrap;padding:13px 0}
+.marquee .track{display:inline-block;animation:scroll 22s linear infinite}
+.marquee span{margin:0 20px;font-family:'Anton',sans-serif;font-size:1.05rem;letter-spacing:.04em;text-transform:uppercase}
+@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+section{padding:90px 0}
+.sec-head{max-width:680px;margin:0 auto 50px;text-align:center}
+.sec-head h2{font-size:clamp(2.2rem,5vw,4rem);margin:14px 0}
+.sec-head h2 .hl{color:var(--lime)}
+.sec-head p{color:var(--muted);font-size:1.08rem}
+
+/* BENEFITS */
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:30px 24px;transition:.2s;position:relative;overflow:hidden}
+.card::after{content:"";position:absolute;left:0;bottom:0;height:4px;width:0;background:var(--lime);transition:.3s}
+.card:hover{transform:translateY(-5px);border-color:rgba(155,232,55,.4)}
+.card:hover::after{width:100%}
+.card .ico{font-size:1.9rem;margin-bottom:14px}
+.card h3{font-size:1.18rem;margin-bottom:8px}
+.card p{color:var(--muted);font-size:.95rem}
+@media(max-width:860px){.grid4{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.grid4{grid-template-columns:1fr}}
+
+/* STATS strip */
+.stats{background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stats .grid4{gap:0}
+.stat{text-align:center;padding:20px;border-right:1px solid var(--line)}
+.stat:last-child{border:none}
+.stat .num{font-family:'Anton',sans-serif;font-size:clamp(2.6rem,5vw,3.6rem);color:var(--lime);line-height:1}
+.stat .lbl{font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:8px}
+@media(max-width:520px){.stat{border-right:none;border-bottom:1px solid var(--line)}}
+
+/* PRODUCTS */
+.pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.prod{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:.2s}
+.prod:hover{transform:translateY(-6px);border-color:rgba(155,232,55,.45);box-shadow:var(--shadow)}
+.prod__swatch{height:90px;position:relative}
+.prod__swatch .name{position:absolute;left:16px;bottom:12px;font-family:'Anton',sans-serif;font-size:1.5rem;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.5);text-transform:uppercase}
+.prod__warr{position:absolute;right:12px;top:12px;font-size:.62rem;font-weight:800;background:#0c0f0d;color:var(--lime);padding:5px 8px;border-radius:6px;letter-spacing:.05em}
+.prod__body{padding:18px 18px 20px;flex:1;display:flex;flex-direction:column}
+.prod__use{font-size:.78rem;color:var(--lime);font-weight:700;letter-spacing:.04em;margin-bottom:12px;text-transform:uppercase}
+.spec{display:flex;justify-content:space-between;font-size:.86rem;padding:7px 0;border-bottom:1px solid var(--line)}
+.spec span:first-child{color:var(--muted)}
+.spec span:last-child{font-weight:700}
+.prod__colors{margin-top:12px;display:flex;gap:6px;align-items:center;font-size:.76rem;color:var(--muted)}
+.dot-c{width:14px;height:14px;border-radius:50%;border:1px solid rgba(255,255,255,.2)}
+.prod__usa{margin-top:auto;padding-top:14px;font-size:.72rem;font-weight:700;color:var(--green);letter-spacing:.04em}
+@media(max-width:980px){.pgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.pgrid{grid-template-columns:1fr}}
+
+/* SECOND SLIDER FEATURE */
+.feat2{background:var(--bg2)}
+.feat2 .wrap{display:grid;grid-template-columns:1fr 1fr;gap:46px;align-items:center}
+.feat2 h2{font-size:clamp(2rem,4vw,3.2rem);margin:14px 0 16px}
+.feat2 h2 .hl{color:var(--lime)}
+.feat2 p{color:var(--muted);margin-bottom:18px}
+.tlist{list-style:none;display:grid;gap:12px}
+.tlist li{display:flex;gap:12px;font-weight:600}
+.tlist .ck{flex:none;width:24px;height:24px;border-radius:6px;background:var(--lime);color:#0c1407;display:grid;place-items:center;font-size:.8rem}
+@media(max-width:860px){.feat2 .wrap{grid-template-columns:1fr;gap:28px}}
+
+/* CTA */
+.cta{background:linear-gradient(135deg,var(--green-d),#0c0f0d 70%);position:relative;overflow:hidden}
+.cta .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:46px;align-items:center}
+.cta h2{font-size:clamp(2.4rem,5vw,4rem);margin-bottom:14px}
+.cta h2 .hl{color:var(--lime)}
+.cta p{color:#cfe3d2;font-size:1.08rem}
+.form{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:28px}
+.form label{display:block;font-size:.78rem;font-weight:700;color:var(--muted);margin:0 0 6px;text-transform:uppercase;letter-spacing:.06em}
+.form input,.form select{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:9px;font-family:inherit;font-size:.96rem;margin-bottom:14px;background:#0c0f0d;color:var(--ink)}
+.form .btn{width:100%;justify-content:center}
+@media(max-width:860px){.cta .wrap{grid-template-columns:1fr;gap:28px}}
+
+footer{background:#080a09;color:#90a294;padding:54px 0 28px;border-top:1px solid var(--line)}
+.foot{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
+.foot .brand b{color:#fff}
+.foot p{font-size:.9rem;margin-top:12px;max-width:32ch}
+.foot a{color:#b6c6ba;font-size:.92rem;display:block;margin:7px 0}
+.foot h4{color:var(--lime);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:12px}
+.copy{border-top:1px solid var(--line);margin-top:36px;padding-top:20px;font-size:.84rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="logo">TF</span><span><b>THE TURF FACTORY</b><small>The Turf You Deserve</small></span></a>
+    <nav class="menu"><a href="#compare">Compare</a><a href="#benefits">Benefits</a><a href="#products">Products</a><a href="#quote">Quote</a></nav>
+    <a class="btn" href="#quote">Free Quote</a>
+  </div>
+</header>
+
+<!-- HERO + SLIDER -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-head">
+      <span class="tag">O'Fallon, MO · Premium Synthetic Turf</span>
+      <h1 class="display">Drag the line.<br><span class="hl">See the difference.</span></h1>
+      <p>This is the exact transformation our crews deliver. No mowing, no watering, no mud. Just a flawless lawn, 365 days a year.</p>
+    </div>
+    <div class="hero-slider">
+      <div class="hint">⟺ Drag to reveal</div>
+      <!-- BEFORE/AFTER SLIDER. Replace each .scene SVG with <img src="before.jpg" class="scene"> / <img src="after.jpg" class="scene"> -->
+      <div class="ba" data-ba>
+        <div class="ba__img ba__after">
+          <img class="scene" src="after-firepit.jpg" alt="After: lush green turf, fire pit area">
+          <span class="ba__tag ba__tag--after">After</span>
+        </div>
+        <div class="ba__img ba__before">
+          <img class="scene" src="before-firepit.jpg" alt="Before: patchy dirt yard, fire pit area">
+          <span class="ba__tag ba__tag--before">Before</span>
+        </div>
+        <div class="ba__handle"><div class="ba__knob">⟺</div></div>
+        <input class="ba__range" type="range" min="0" max="100" value="50" aria-label="Drag to compare before and after">
+      </div>
+      <div class="hero-cta">
+        <a class="btn" href="#quote">Get My Free Quote →</a>
+        <a class="btn btn--ghost" href="#products">View Our Turf</a>
+      </div>
+      <div class="hero-foot"><span>★★★★★ <b>5.0 rating</b></span><span><b>16-year</b> warranty</span><span><b>1,200+</b> yards transformed</span><span><b>USA-made</b> turf</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee"><div class="track">
+  <span>No Mowing ✦</span><span>No Watering ✦</span><span>Pet Friendly ✦</span><span>Evergreen 365 ✦</span><span>USA Made ✦</span><span>16-Year Warranty ✦</span>
+  <span>No Mowing ✦</span><span>No Watering ✦</span><span>Pet Friendly ✦</span><span>Evergreen 365 ✦</span><span>USA Made ✦</span><span>16-Year Warranty ✦</span>
+</div></div>
+
+<!-- BENEFITS -->
+<section id="benefits">
+  <div class="wrap">
+    <div class="sec-head"><span class="tag">Why The Turf Factory</span><h2 class="display">A perfect lawn. <span class="hl">Zero work.</span></h2><p>Real grass eats your weekends. Our turf gives them back, and looks better doing it.</p></div>
+    <div class="grid4">
+      <div class="card"><div class="ico">🌿</div><h3>Always Green</h3><p>Vibrant through drought, frost, and heavy traffic, 365 days a year.</p></div>
+      <div class="card"><div class="ico">💧</div><h3>Zero Watering</h3><p>Save thousands of gallons. Watch your water bill drop every season.</p></div>
+      <div class="card"><div class="ico">🐾</div><h3>Pet &amp; Kid Safe</h3><p>Soft, non-toxic, fast-draining. Built for muddy paws and little feet.</p></div>
+      <div class="card"><div class="ico">⏳</div><h3>No Maintenance</h3><p>No mowing, edging, or weeding. Ever. Reclaim your time for good.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats" style="padding:0">
+  <div class="wrap"><div class="grid4">
+    <div class="stat"><div class="num" data-count="1200" data-suffix="+">0</div><div class="lbl">Yards Transformed</div></div>
+    <div class="stat"><div class="num" data-count="16">0</div><div class="lbl">Year Warranty</div></div>
+    <div class="stat"><div class="num" data-count="0" data-suffix=" hrs">0</div><div class="lbl">Mowing / Year</div></div>
+    <div class="stat"><div class="num" data-count="100" data-suffix="%">0</div><div class="lbl">Satisfaction</div></div>
+  </div></div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products">
+  <div class="wrap">
+    <div class="sec-head"><span class="tag">Our Turf Lineup</span><h2 class="display">Four turfs. <span class="hl">One perfect match.</span></h2><p>Every roll backed by a 16-year warranty. We'll bring samples to your free consult.</p></div>
+    <div class="pgrid">
+
+      <div class="prod">
+        <div class="prod__swatch" style="background:linear-gradient(120deg,#3f8a37,#71a83f 55%,#b9a86a)"><span class="prod__warr">16-YR</span><span class="name">Natural Root 97</span></div>
+        <div class="prod__body">
+          <div class="prod__use">Landscape · Play · Pets</div>
+          <div class="spec"><span>Pile Height</span><span>1.75"</span></div>
+          <div class="spec"><span>Face Weight</span><span>70 oz</span></div>
+          <div class="spec"><span>Total Weight</span><span>97 oz</span></div>
+          <div class="spec"><span>Blade / Gauge</span><span>W · 3/8"</span></div>
+          <div class="prod__colors"><span class="dot-c" style="background:#2f7d3a"></span><span class="dot-c" style="background:#8cc63f"></span><span class="dot-c" style="background:#c8b27a"></span> Field Green · Lime · Tan</div>
+          <div class="prod__usa">★ Most popular landscape turf</div>
+        </div>
+      </div>
+
+      <div class="prod">
+        <div class="prod__swatch" style="background:linear-gradient(120deg,#357d31,#5fa53f 55%,#9ccb54)"><span class="prod__warr">16-YR</span><span class="name">Malibu 92</span></div>
+        <div class="prod__body">
+          <div class="prod__use">Landscape · Play · Pets</div>
+          <div class="spec"><span>Pile Height</span><span>1.6"</span></div>
+          <div class="spec"><span>Face Weight</span><span>65 oz</span></div>
+          <div class="spec"><span>Total Weight</span><span>92 oz</span></div>
+          <div class="spec"><span>Blade / Gauge</span><span>S · 3/8"</span></div>
+          <div class="prod__colors"><span class="dot-c" style="background:#2f7d3a"></span><span class="dot-c" style="background:#7ab648"></span> Field Green · Apple</div>
+          <div class="prod__usa">🇺🇸 Made in the USA</div>
+        </div>
+      </div>
+
+      <div class="prod">
+        <div class="prod__swatch" style="background:linear-gradient(120deg,#3c8235,#6fa23c 55%,#a59a5e)"><span class="prod__warr">16-YR</span><span class="name">Pro Pet</span></div>
+        <div class="prod__body">
+          <div class="prod__use">Landscape · Play · Pets</div>
+          <div class="spec"><span>Pile Height</span><span>1.5"</span></div>
+          <div class="spec"><span>Face Weight</span><span>46 oz</span></div>
+          <div class="spec"><span>Total Weight</span><span>74 oz</span></div>
+          <div class="spec"><span>Blade / Gauge</span><span>W · 3/8"</span></div>
+          <div class="prod__colors"><span class="dot-c" style="background:#2f7d3a"></span><span class="dot-c" style="background:#6b7d3a"></span> Field Green · Olive</div>
+          <div class="prod__usa">🐾 Built for heavy pet traffic</div>
+        </div>
+      </div>
+
+      <div class="prod">
+        <div class="prod__swatch" style="background:linear-gradient(120deg,#2f6b2c,#4f8a36 55%,#6b7d3a)"><span class="prod__warr">16-YR</span><span class="name">Pro Putt</span></div>
+        <div class="prod__body">
+          <div class="prod__use">Putting Greens</div>
+          <div class="spec"><span>Pile Height</span><span>0.4375"</span></div>
+          <div class="spec"><span>Face Weight</span><span>50 oz</span></div>
+          <div class="spec"><span>Total Weight</span><span>76 oz</span></div>
+          <div class="spec"><span>Fiber / Gauge</span><span>PP · 3/16"</span></div>
+          <div class="prod__colors"><span class="dot-c" style="background:#2f7d3a"></span><span class="dot-c" style="background:#5c6b2f"></span> Field Green · Olive Green</div>
+          <div class="prod__usa">⛳ True roll for backyard greens</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SECOND SLIDER FEATURE -->
+<section class="feat2" id="compare">
+  <div class="wrap">
+    <div>
+      <!-- BEFORE/AFTER SLIDER -->
+      <div class="ba ba--tall" data-ba>
+        <div class="ba__img ba__after">
+          <img class="scene" src="after-sideyard.jpg" alt="After: full green turf along the side yard">
+          <span class="ba__tag ba__tag--after">After</span>
+        </div>
+        <div class="ba__img ba__before">
+          <img class="scene" src="before-sideyard.jpg" alt="Before: worn, bare side yard">
+          <span class="ba__tag ba__tag--before">Before</span>
+        </div>
+        <div class="ba__handle"><div class="ba__knob">⟺</div></div>
+        <input class="ba__range" type="range" min="0" max="100" value="50" aria-label="Drag to compare before and after">
+      </div>
+    </div>
+    <div>
+      <span class="tag">Even the tough spots</span>
+      <h2 class="display">Side yards. Pet runs. <span class="hl">Problem areas.</span></h2>
+      <p>The spots real grass gives up on are where turf shines. Shaded, narrow, high-traffic, we make all of it flawless.</p>
+      <ul class="tlist">
+        <li><span class="ck">✓</span> Installs typically done in 1 to 3 days</li>
+        <li><span class="ck">✓</span> Pro base &amp; drainage, never puddles or smells</li>
+        <li><span class="ck">✓</span> Our own crews, never subcontracted</li>
+        <li><span class="ck">✓</span> 16-year manufacturer warranty</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" id="quote">
+  <div class="wrap">
+    <div>
+      <h2 class="display">Get your <span class="hl">free quote.</span></h2>
+      <p>We'll measure your space, walk you through options, and give you an honest price, fast. No pressure.</p>
+    </div>
+    <form class="form" onsubmit="event.preventDefault();this.innerHTML='<p style=&quot;text-align:center;padding:30px 0;font-family:Anton,sans-serif;font-size:1.6rem;color:var(--lime);text-transform:uppercase&quot;>Thanks! We\'ll be in touch. 🌿</p>'">
+      <label>Full Name</label><input required placeholder="Jane Smith">
+      <label>Phone or Email</label><input required placeholder="(636) 555-0142">
+      <label>Project Type</label>
+      <select><option>Full backyard lawn</option><option>Front yard</option><option>Pet area / dog run</option><option>Putting green</option><option>Playground</option><option>Commercial</option></select>
+      <button class="btn">Get My Free Quote →</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div><a class="brand" href="#top"><span class="logo">TF</span><span><b>THE TURF FACTORY</b><small>Green With Every Step</small></span></a><p>Premium synthetic turf, installed for homes and businesses across Greater St. Louis.</p></div>
+      <div><h4>Explore</h4><a href="#compare">Compare</a><a href="#benefits">Benefits</a><a href="#products">Products</a><a href="#quote">Quote</a></div>
+      <div><h4>Products</h4><a href="#products">Natural Root 97</a><a href="#products">Malibu 92</a><a href="#products">Pro Pet</a><a href="#products">Pro Putt</a></div>
+      <div><h4>Get In Touch</h4><a href="#quote">Free Quote</a><a href="#">@theturffactoryy</a><a href="#">O'Fallon, Missouri</a></div>
+    </div>
+    <div class="copy"><span>The Turf You Deserve © 2026 The Turf Factory</span><span>Residential &amp; Commercial · O'Fallon, MO</span></div>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('[data-ba]').forEach(function(ba){
+  var range=ba.querySelector('.ba__range');
+  function set(p){p=Math.max(0,Math.min(100,p));ba.style.setProperty('--pos',p+'%');range.value=p;}
+  set(50);
+  range.addEventListener('input',function(){set(+range.value)});
+  var played=false;
+  function sweep(){
+    var kf=[{t:0,v:50},{t:.28,v:12},{t:.62,v:90},{t:1,v:50}];var start=null;var dur=2300;
+    function ease(x){return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;}
+    function frame(ts){if(!start)start=ts;var k=Math.min(1,(ts-start)/dur);var e=ease(k);var v=50;
+      for(var i=0;i<kf.length-1;i++){var a=kf[i],b=kf[i+1];if(e>=a.t&&e<=b.t){v=a.v+(b.v-a.v)*((e-a.t)/(b.t-a.t));break;}}
+      set(v);if(k<1)requestAnimationFrame(frame);}
+    requestAnimationFrame(frame);
+  }
+  var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting&&!played){played=true;setTimeout(sweep,250);}})},{threshold:.35});
+  io.observe(ba);
+});
+var counted=false,statsSec=document.querySelector('.stats');
+var sio=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting&&!counted){counted=true;
+  document.querySelectorAll('.num[data-count]').forEach(function(el){var target=+el.getAttribute('data-count');var suf=el.getAttribute('data-suffix')||'';var n=0;var step=Math.max(1,Math.ceil(target/45));
+    var t=setInterval(function(){n+=step;if(n>=target){n=target;clearInterval(t);}el.textContent=n.toLocaleString()+suf;},22);});
+}})},{threshold:.4});
+if(statsSec)sio.observe(statsSec);
+</script>
+</body>
+</html>
